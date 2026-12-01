@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hédone — Hôtel à Zogona, Ouagadougou</title>
+<meta name="description" content="Hédone, petit hôtel à Zogona, Ouagadougou : chambres climatisées, Wi-Fi et parking gratuits, cour intérieure. Réservation directe par WhatsApp, sans commission.">
+<meta name="theme-color" content="#1E45E8">
+<meta property="og:title" content="Hédone — Zogona, Ouagadougou">
+<meta property="og:description" content="Une maison bleue à Zogona. Chambres climatisées, cour intérieure, réservation directe.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1E45E8;--blue-d:#1233B8;--sky:#EAF0FB;--ink:#0C1024;--white:#fff;--gold:#FFC44D;--line:rgba(12,16,36,.12);--muted:#5A6480}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:"Karla",system-ui,sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Archivo",sans-serif;margin:0;line-height:1.02;letter-spacing:-.035em;font-weight:700}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 26px}
+.kicker{font-family:"Archivo";font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:4px;font-family:"Archivo";font-weight:600;font-size:14px;letter-spacing:.01em;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s,background .18s,color .18s}
+.btn:hover{transform:translateY(-2px)}
+.b-blue{background:var(--blue);color:#fff}
+.b-ink{background:var(--ink);color:#fff}
+.b-line{border-color:var(--ink);color:var(--ink)}
+.b-line:hover{background:var(--ink);color:#fff}
+.b-gold{background:var(--gold);color:#241a00}
+
+header{position:sticky;top:0;z-index:50;background:rgba(234,240,251,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px}
+.logo{font-family:"Archivo";font-weight:800;font-size:21px;letter-spacing:-.04em;text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo i{width:9px;height:9px;background:var(--blue);border-radius:50%;display:inline-block;font-style:normal}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.02em;padding-bottom:2px;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:var(--blue)}
+.hd .btn{padding:11px 20px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:4px 0}
+.sheet{position:fixed;inset:0;background:var(--blue);z-index:49;display:none;flex-direction:column;justify-content:center;gap:2px;padding:40px 26px}
+.sheet.on{display:flex}
+.sheet a{color:#fff;font-family:"Archivo";font-size:30px;font-weight:700;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+
+.hero{padding:44px 0 0}
+.grid{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;align-items:stretch}
+.hero-txt{background:var(--white);padding:52px 46px;border-radius:6px;display:flex;flex-direction:column;justify-content:center}
+.hero-txt h1{font-size:clamp(38px,4.9vw,66px);font-weight:800}
+.hero-txt h1 u{text-decoration:none;color:var(--blue)}
+.hero-txt p{color:var(--muted);max-width:40ch;margin:20px 0 0}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero-img{position:relative;border-radius:6px;overflow:hidden;min-height:440px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rate{position:absolute;left:16px;bottom:16px;background:var(--gold);color:#241a00;font-family:"Archivo";font-weight:700;font-size:13px;padding:9px 14px;border-radius:3px}
+
+.facts{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fact{background:var(--white);border-radius:6px;padding:20px 22px}
+.fact b{display:block;font-family:"Archivo";font-size:24px;letter-spacing:-.03em}
+.fact span{font-size:12.5px;color:var(--muted)}
+
+section{padding:96px 0}
+.h2{font-size:clamp(30px,4.2vw,52px);margin-top:14px}
+.lead{color:var(--muted);max-width:56ch;margin-top:16px}
+
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.about p{color:var(--muted)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.pics .big{grid-column:span 2;height:260px}
+.pics img:not(.big){height:180px}
+
+.rooms{background:var(--white)}
+.rrow{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:38px 0;border-top:1px solid var(--line)}
+.rrow:first-of-type{margin-top:36px}
+.rrow:nth-child(even) .rimg{order:2}
+.rimg{height:340px;border-radius:6px;overflow:hidden}
+.rimg img{width:100%;height:100%;object-fit:cover}
+.rrow h3{font-size:30px}
+.rrow p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 22px}
+.tags li{background:var(--sky);color:var(--blue-d);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:3px}
+
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.svc div{background:var(--white);border-radius:6px;padding:24px}
+.svc b{font-family:"Archivo";font-size:16px;display:block;margin-bottom:6px}
+.svc p{margin:0;font-size:14px;color:var(--muted)}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+.gal button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:5px;overflow:hidden;height:180px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal button:hover img{transform:scale(1.06)}
+.gal .wide{grid-column:span 2}
+.lb{position:fixed;inset:0;background:rgba(6,9,26,.95);display:none;align-items:center;justify-content:center;z-index:100}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:86vh}
+.lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:20px;cursor:pointer}
+.lb .x{top:20px;right:20px}.lb .p{left:20px;top:50%}.lb .n{right:20px;top:50%}
+
+.rev{background:var(--blue);color:#fff}
+.rev .kicker{color:var(--gold)}
+.revgrid{display:grid;grid-template-columns:300px 1fr;gap:60px;align-items:center;margin-top:34px}
+.big{font-family:"Archivo";font-size:112px;line-height:.85;font-weight:800;letter-spacing:-.05em}
+.big small{display:block;font-family:"Karla";font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:14px;font-weight:500}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:36px 1fr 36px;gap:12px;align-items:center;font-size:13px}
+.bar .t{height:7px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--gold);width:0;transition:width 1.1s ease}
+.rev p.join{margin-top:22px;font-size:13.5px;opacity:.8;max-width:56ch}
+
+.book{background:var(--white);border-radius:8px;padding:44px;margin-top:36px}
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
+.f{display:grid;gap:6px}
+.f label{font-family:"Archivo";font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.f input,.f select{font-family:"Karla";font-size:15px;padding:12px;border:1.5px solid var(--line);border-radius:4px;background:var(--sky);color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--blue)}
+.note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+
+.faq{max-width:860px;margin:36px auto 0}
+.q{border-top:1px solid var(--line)}
+.q button{width:100%;background:none;border:0;padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;font-family:"Archivo";font-size:18px;font-weight:600;cursor:pointer;text-align:left;color:var(--ink)}
+.q .pm{width:26px;height:26px;border-radius:50%;background:var(--white);display:grid;place-items:center;font-size:15px;transition:.25s;flex:0 0 auto}
+.q.on .pm{background:var(--blue);color:#fff;transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.q .a p{margin:0 0 20px;color:var(--muted)}
+
+.access{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.card{background:var(--white);border-radius:6px;padding:34px}
+.card dl{margin:0}
+.card .row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:14.5px}
+.card dt{font-family:"Archivo";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.card dd{margin:0}
+.mapcard{background:var(--ink);color:#fff;border-radius:6px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:320px}
+.mapcard b{font-family:"Archivo";font-size:24px}
+
+footer{background:var(--ink);color:rgba(255,255,255,.72);padding:56px 0 32px;font-size:14px}
+.fc{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:34px}
+footer b{color:#fff;font-family:"Archivo";font-size:17px;display:block;margin-bottom:10px}
+footer a{color:rgba(255,255,255,.9);text-decoration:none}
+footer a:hover{color:var(--gold)}
+.legal{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;opacity:.65;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;gap:8px;padding:10px;background:rgba(12,16,36,.97)}
+.sticky a{flex:1;text-align:center;padding:13px;border-radius:4px;text-decoration:none;font-family:"Archivo";font-weight:600;font-size:14px}
+.sticky .w{background:var(--gold);color:#241a00}
+.sticky .t{border:1px solid rgba(255,255,255,.4);color:#fff}
+
+.rv{opacity:0;transform:translateY(22px);transition:.7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+ nav{display:none}.burger{display:block}
+ .grid{grid-template-columns:1fr}.hero-img{min-height:300px;order:-1}
+ .hero-txt{padding:32px 24px}
+ .facts{grid-template-columns:1fr 1fr}
+ .about{grid-template-columns:1fr}
+ .rrow{grid-template-columns:1fr;gap:20px}
+ .rrow:nth-child(even) .rimg{order:0}
+ .rimg{height:260px}
+ .svc{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr}
+ .revgrid{grid-template-columns:1fr;gap:28px}
+ .form{grid-template-columns:1fr 1fr}
+ .form .btn{grid-column:span 2}
+ .access{grid-template-columns:1fr}
+ .fc{grid-template-columns:1fr}
+ .sticky{display:flex}
+ body{padding-bottom:70px}
+ section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="w hd">
+    <a class="logo" href="#top"><i></i>HÉDONE</a>
+    <nav>
+      <a href="#maison">La maison</a>
+      <a href="#chambres">Chambres</a>
+      <a href="#services">Services</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#acces">Accès</a>
+    </nav>
+    <a class="btn b-blue" href="#reserver">Réserver</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#maison">La maison</a>
+  <a href="#chambres">Chambres</a>
+  <a href="#services">Services</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#acces">Accès</a>
+  <a href="#reserver" style="color:var(--gold)">Réserver</a>
+</div>
+
+<div class="hero" id="top">
+  <div class="w">
+    <div class="grid">
+      <div class="hero-txt">
+        <span class="kicker">Hôtel · Zogona, Ouagadougou</span>
+        <h1 style="margin-top:16px">La maison <u>bleue</u> de Zogona.</h1>
+        <p>Huit chambres climatisées autour d'une cour, un patio pour le soir, et le Wi-Fi partout. On réserve directement, sans passer par un site de réservation.</p>
+        <div class="hero-cta">
+          <a class="btn b-blue" href="#reserver">Demander une chambre</a>
+          <a class="btn b-line" href="#chambres">Voir les chambres</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="img/hero.jpg" alt="La cour de l'hôtel Hédone, éclairée le soir">
+        <div class="rate">★ 4,7 · 26 avis Google</div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>4,7 / 5</b><span>Note Google</span></div>
+      <div class="fact"><b>26</b><span>Avis publiés</span></div>
+      <div class="fact"><b>Zogona</b><span>Quartier</span></div>
+      <div class="fact"><b>Sans commission</b><span>Réservation directe</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="maison">
+  <div class="w about rv">
+    <div>
+      <span class="kicker">I — La maison</span>
+      <h2 class="h2">Petit hôtel,<br>grande cour.</h2>
+      <p>Hédone est un petit hôtel de Zogona, reconnaissable à ses murs bleus et à son portail de bois. On entre dans une cour plantée, avec des chaises longues, des tables basses et un patio couvert où l'on s'installe le soir.</p>
+      <p>Les chambres sont climatisées, avec un bureau, une salle de bain privée et le Wi-Fi. Le parking est gratuit dans l'enceinte. C'est une adresse calme, tenue à taille humaine, où l'on connaît les clients par leur prénom.</p>
+    </div>
+    <div class="pics">
+      <img class="big" src="img/facade.jpg" alt="La façade bleue de l'hôtel">
+      <img src="img/patio.jpg" alt="Le patio et ses fauteuils">
+      <img src="img/bain.jpg" alt="La salle de bain">
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="chambres">
+  <div class="w rv">
+    <span class="kicker">II — Les chambres</span>
+    <h2 class="h2">Deux catégories, mêmes attentions.</h2>
+    <p class="lead">Toutes climatisées, avec salle de bain privée, bureau et Wi-Fi. Les tarifs se confirment à la réception selon la période.</p>
+
+    <div class="rrow">
+      <div class="rimg"><img src="img/chambre.jpg" alt="Chambre double avec lit en bois"></div>
+      <div>
+        <h3>La chambre double</h3>
+        <p>Un grand lit, une clim silencieuse, un bureau et un fauteuil. La chambre la plus demandée pour deux nuits ou une semaine.</p>
+        <ul class="tags"><li>Lit double</li><li>Climatisation</li><li>Salle de bain privée</li><li>Wi-Fi</li><li>Bureau</li></ul>
+        <a class="btn b-blue" data-wa="Bonjour, je voudrais le tarif et la disponibilité d'une chambre double à Hédone.">Demander le tarif</a>
+      </div>
+    </div>
+
+    <div class="rrow">
+      <div class="rimg"><img src="img/chambre-bureau.jpg" alt="Chambre avec coin bureau"></div>
+      <div>
+        <h3>La chambre avec bureau</h3>
+        <p>Même confort, avec un vrai espace de travail : une table large, une chaise, la prise à portée. Pour ceux qui travaillent en voyage.</p>
+        <ul class="tags"><li>Bureau</li><li>Climatisation</li><li>Salle de bain privée</li><li>Wi-Fi</li></ul>
+        <a class="btn b-blue" data-wa="Bonjour, je voudrais le tarif d'une chambre avec bureau à Hédone.">Demander le tarif</a>
+      </div>
+    </div>
+
+    <div class="rrow">
+      <div class="rimg"><img src="img/bureau.jpg" alt="Détail du bureau et de la décoration murale"></div>
+      <div>
+        <h3>Le détail qui compte</h3>
+        <p>Chaque chambre a sa décoration peinte à la main, sa salle de bain carrelée et son eau chaude. Ce sont les photos de l'hôtel, pas des images d'illustration.</p>
+        <ul class="tags"><li>Eau chaude</li><li>Salle de bain privée</li><li>Décoration peinte</li></ul>
+        <a class="btn b-line" data-wa="Bonjour, je voudrais savoir ce qui est inclus dans une chambre à Hédone.">Poser la question</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="w rv">
+    <span class="kicker">III — Sur place</span>
+    <h2 class="h2">Ce qui est compris.</h2>
+    <div class="svc">
+      <div><b>Wi-Fi gratuit</b><p>Annoncé gratuit dans tout l'établissement, chambres et cour.</p></div>
+      <div><b>Parking gratuit</b><p>Stationnement dans l'enceinte, sans supplément.</p></div>
+      <div><b>Climatisation</b><p>Toutes les chambres sont climatisées.</p></div>
+      <div><b>Cour et patio</b><p>Un espace extérieur avec fauteuils et tables, ouvert le soir.</p></div>
+      <div><b>Réception</b><p>Un accueil sur place, joignable par téléphone et WhatsApp.</p></div>
+      <div><b>Transfert aéroport</b><p>À organiser avec la réception avant l'arrivée.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie" style="padding-top:0">
+  <div class="w rv">
+    <span class="kicker">IV — En images</span>
+    <h2 class="h2">La maison, sans filtre.</h2>
+    <div class="gal" id="gal">
+      <button class="wide"><img src="img/hero.jpg" alt="Cour le soir"></button>
+      <button><img src="img/facade.jpg" alt="Façade"></button>
+      <button><img src="img/terrasse.jpg" alt="Terrasse"></button>
+      <button><img src="img/chambre.jpg" alt="Chambre"></button>
+      <button class="wide"><img src="img/patio.jpg" alt="Patio"></button>
+      <button><img src="img/chambre-bureau.jpg" alt="Chambre avec bureau"></button>
+      <button><img src="img/bain.jpg" alt="Salle de bain"></button>
+      <button><img src="img/bureau.jpg" alt="Bureau"></button>
+    </div>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="w rv">
+    <span class="kicker">V — Ce qu'en disent les clients</span>
+    <div class="revgrid">
+      <div class="big">4,7<small>26 avis Google</small></div>
+      <div>
+        <div class="bars" id="bars">
+          <div class="bar"><span>5 ★</span><div class="t"><i data-w="18"></i></div><span>18</span></div>
+          <div class="bar"><span>4 ★</span><div class="t"><i data-w="7"></i></div><span>7</span></div>
+          <div class="bar"><span>3 ★</span><div class="t"><i data-w="1"></i></div><span>1</span></div>
+          <div class="bar"><span>2 ★</span><div class="t"><i data-w="0"></i></div><span>0</span></div>
+          <div class="bar"><span>1 ★</span><div class="t"><i data-w="0"></i></div><span>0</span></div>
+        </div>
+        <p class="join">Vingt-cinq avis sur vingt-six donnent quatre ou cinq étoiles. Aucun avis à une ou deux étoiles à ce jour. Nous ne reproduisons pas les commentaires : ils appartiennent à leurs auteurs, et ils sont visibles sur la fiche Google de l'hôtel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserver" style="padding-top:0">
+  <div class="w rv" style="padding-top:96px">
+    <span class="kicker">VI — Réservation</span>
+    <h2 class="h2">Demander une chambre.</h2>
+    <div class="book">
+      <form class="form" id="bf">
+        <div class="f"><label for="in">Arrivée</label><input type="date" id="in" required></div>
+        <div class="f"><label for="out">Départ</label><input type="date" id="out" required></div>
+        <div class="f"><label for="p">Personnes</label><select id="p"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <button class="btn b-blue" type="submit">Envoyer sur WhatsApp</button>
+      </form>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</section>
+
+<section id="questions" style="padding-top:0">
+  <div class="w">
+    <span class="kicker">VII — Questions</span>
+    <h2 class="h2">Avant de venir.</h2>
+    <div class="faq" id="faq">
+      <div class="q"><button>Comment réserver ?<span class="pm">+</span></button><div class="a"><p>Par WhatsApp au +226 60 16 80 80, ou par téléphone. Indiquez vos dates et le nombre de personnes : la réception confirme le tarif et la chambre. Pas de commission, pas de prépaiement en ligne.</p></div></div>
+      <div class="q"><button>Combien coûte une nuit ?<span class="pm">+</span></button><div class="a"><p>Le tarif dépend de la catégorie et de la période. Il n'est pas publié ici pour ne pas afficher un prix que la réception n'aurait pas validé : demandez-le dans le message, il vous sera confirmé avant tout engagement.</p></div></div>
+      <div class="q"><button>Le Wi-Fi et le parking sont-ils compris ?<span class="pm">+</span></button><div class="a"><p>Oui, le Wi-Fi et le parking sont annoncés gratuits sur la fiche de l'établissement.</p></div></div>
+      <div class="q"><button>Peut-on manger sur place ?<span class="pm">+</span></button><div class="a"><p>Le petit-déjeuner et la restauration se confirment à la réception selon la saison. Posez la question en réservant, la réponse vous sera donnée directement.</p></div></div>
+      <div class="q"><button>Comment venir de l'aéroport ?<span class="pm">+</span></button><div class="a"><p>Zogona est à quelques minutes en taxi de l'aéroport. Donnez le plus code 9GJ4+6R8 Ouagadougou, ou demandez à la réception d'organiser le transfert avant votre arrivée.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="acces" style="padding-top:0">
+  <div class="w rv">
+    <span class="kicker">VIII — Accès</span>
+    <h2 class="h2">Zogona, derrière la maison bleue.</h2>
+    <div class="access">
+      <div class="card">
+        <dl>
+          <div class="row"><dt>Adresse</dt><dd>Zogona, Ouagadougou</dd></div>
+          <div class="row"><dt>Plus code</dt><dd>9GJ4+6R8 Ouagadougou</dd></div>
+          <div class="row"><dt>WhatsApp</dt><dd>+226 60 16 80 80</dd></div>
+          <div class="row"><dt>Téléphone</dt><dd>+226 60 16 80 80</dd></div>
+          <div class="row"><dt>Inclus</dt><dd>Wi-Fi, parking, climatisation</dd></div>
+        </dl>
+      </div>
+      <div class="mapcard">
+        <div>
+          <b>Hédone</b>
+          <p style="opacity:.75;margin:10px 0 0">Zogona · Ouagadougou<br>Burkina Faso</p>
+        </div>
+        <a class="btn b-gold" href="https://www.google.com/maps/search/?api=1&query=Hedone+Zogona+Ouagadougou&query_place_id=ChIJ8yvEOE6-Lg4RKvCH6AEiq80" target="_blank" rel="noopener">Ouvrir dans Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="fc">
+      <div>
+        <b>HÉDONE</b>
+        Zogona, Ouagadougou, Burkina Faso.<br>
+        <a href="tel:+22660168080">+226 60 16 80 80</a><br>
+        <a data-wa="Bonjour, je vous contacte au sujet d'une réservation à Hédone.">Écrire sur WhatsApp</a>
+      </div>
+      <div><b>La maison</b><a href="#maison">Présentation</a><br><a href="#chambres">Chambres</a><br><a href="#galerie">Galerie</a></div>
+      <div><b>Réserver</b><a href="#reserver">Demande</a><br><a href="#acces">Accès</a><br><a href="#questions">Questions</a></div>
+    </div>
+    <div class="legal">
+      <span>Maquette de démonstration réalisée pour Hédone. Les photos appartiennent à l'établissement ; tarifs et disponibilités à confirmer par la réception.</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="w" data-wa="Bonjour, je voudrais réserver une chambre à Hédone.">WhatsApp</a>
+  <a class="t" href="tel:+22660168080">Appeler</a>
+</div>
+
+<div class="lb" id="lb">
+  <button class="x" id="lx">×</button><button class="p" id="lp">‹</button>
+  <img id="li" src="" alt=""><button class="n" id="ln">›</button>
+</div>
+
+<script>
+var WA="22660168080";
+function link(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t);}
+document.querySelectorAll("[data-wa]").forEach(function(e){e.href=link(e.getAttribute("data-wa"));e.target="_blank";e.rel="noopener";});
+var b=document.getElementById("burger"),s=document.getElementById("sheet");
+b.addEventListener("click",function(){s.classList.toggle("on");});
+s.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){s.classList.remove("on");});});
+var faq=document.getElementById("faq");
+faq.querySelectorAll(".q").forEach(function(q){
+  var btn=q.querySelector("button"),a=q.querySelector(".a");
+  btn.addEventListener("click",function(){
+    var was=q.classList.contains("on");
+    faq.querySelectorAll(".q").forEach(function(o){o.classList.remove("on");o.querySelector(".a").style.maxHeight=null;});
+    if(!was){q.classList.add("on");a.style.maxHeight=a.scrollHeight+"px";}
+  });
+});
+var din=document.getElementById("in"),dout=document.getElementById("out");
+function iso(d){return d.toISOString().slice(0,10);}
+var t0=new Date();din.min=iso(t0);din.value=iso(t0);
+var t1=new Date(t0.getTime()+86400000);dout.min=iso(t1);dout.value=iso(t1);
+function fr(v){if(!v)return"";var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function nights(){return Math.round((new Date(dout.value)-new Date(din.value))/86400000);}
+function note(){
+  var n=nights(),el=document.getElementById("note");
+  if(!isFinite(n)||n<1){el.textContent="Choisissez une date de départ après l'arrivée.";return;}
+  el.textContent=n+(n>1?" nuits":" nuit")+" du "+fr(din.value)+" au "+fr(dout.value)+". Le message part sur WhatsApp, déjà rédigé.";
+}
+din.addEventListener("change",function(){var n=new Date(din.value);n.setDate(n.getDate()+1);dout.min=iso(n);if(new Date(dout.value)<=new Date(din.value))dout.value=iso(n);note();});
+dout.addEventListener("change",note);note();
+document.getElementById("bf").addEventListener("submit",function(e){
+  e.preventDefault();var n=nights();
+  if(!isFinite(n)||n<1){note();return;}
+  var msg="Bonjour Hédone, je souhaite réserver. Arrivée le "+fr(din.value)+", départ le "+fr(dout.value)+" ("+n+(n>1?" nuits":" nuit")+"), "+document.getElementById("p").value+" personne(s). Pouvez-vous me confirmer la disponibilité et le tarif ? Merci.";
+  window.open(link(msg),"_blank");
+});
+var imgs=Array.prototype.slice.call(document.querySelectorAll("#gal img"));
+var lb=document.getElementById("lb"),li=document.getElementById("li"),k=0;
+imgs.forEach(function(im,i){im.parentElement.addEventListener("click",function(){k=i;show();lb.classList.add("on");});});
+function show(){li.src=imgs[k].src;li.alt=imgs[k].alt;}
+document.getElementById("lx").addEventListener("click",function(){lb.classList.remove("on");});
+document.getElementById("lp").addEventListener("click",function(){k=(k-1+imgs.length)%imgs.length;show();});
+document.getElementById("ln").addEventListener("click",function(){k=(k+1)%imgs.length;show();});
+lb.addEventListener("click",function(e){if(e.target===lb)lb.classList.remove("on");});
+document.addEventListener("keydown",function(e){
+  if(!lb.classList.contains("on"))return;
+  if(e.key==="Escape")lb.classList.remove("on");
+  if(e.key==="ArrowLeft")document.getElementById("lp").click();
+  if(e.key==="ArrowRight")document.getElementById("ln").click();
+});
+var io=new IntersectionObserver(function(en){
+  en.forEach(function(e){
+    if(!e.isIntersecting)return;
+    if(e.target.classList.contains("rv"))e.target.classList.add("in");
+    if(e.target.id==="bars")e.target.querySelectorAll(".t i").forEach(function(x){x.style.width=(x.getAttribute("data-w")/18*100)+"%";});
+  });
+},{threshold:.15});
+document.querySelectorAll(".rv, #bars").forEach(function(e){io.observe(e);});
+</script>
+</body>
+</html>
